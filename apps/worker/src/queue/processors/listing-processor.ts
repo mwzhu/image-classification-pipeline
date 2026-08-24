@@ -1,6 +1,7 @@
 import { createLogger } from '@house-listings/logger';
 import { listingsService } from '@house-listings/services';
 import { mlsApi } from '../../mls-api';
+import { enqueueImageJob } from '../image-queue';
 import type { Job } from '../queue';
 
 interface ListingJobData {
@@ -36,4 +37,15 @@ export async function processListingJob(job: Job<ListingJobData>): Promise<void>
   });
 
   log.log(`Upserted: ${listing.address}`);
+
+  const imageIds = await mlsApi.getListingImageIds(mls_id);
+  for (const [sortOrder, imageId] of imageIds.entries()) {
+    await enqueueImageJob({
+      listingId: mls_id,
+      imageId,
+      sortOrder,
+    });
+  }
+
+  log.log(`Queued ${imageIds.length} images for ${mls_id}`);
 }

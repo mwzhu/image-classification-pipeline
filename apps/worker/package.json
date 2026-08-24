@@ -4,10 +4,12 @@
   "scripts": {
     "dev": "sleep 3 && ts-node-dev --respawn --transpile-only src/index.ts",
     "start": "ts-node --transpile-only src/index.ts",
-    "build": "tsc"
+    "build": "tsc",
+    "test": "TS_NODE_TRANSPILE_ONLY=true node --test -r ts-node/register tests/image-processor.test.ts"
   },
   "dependencies": {
     "@house-listings/mls-api": "workspace:*",
+    "@house-listings/llm-client": "workspace:*",
     "@house-listings/db": "workspace:*",
     "@house-listings/logger": "workspace:*",
     "@house-listings/services": "workspace:*",

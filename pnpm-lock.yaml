@@ -96,6 +96,9 @@ importers:
       '@house-listings/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@house-listings/llm-client':
+        specifier: workspace:*
+        version: link:../../packages/llm-client
       '@house-listings/logger':
         specifier: workspace:*
         version: link:../../packages/logger
