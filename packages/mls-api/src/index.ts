@@ -1,2 +1,8 @@
 export { MlsApiClient } from './client';
-export type { Listing, ListingsResponse, ListingResponse } from './types';
+export type {
+  Listing,
+  ListingImagesResponse,
+  ListingPreview,
+  ListingResponse,
+  ListingsResponse,
+} from './types';

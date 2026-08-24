@@ -29,6 +29,9 @@ importers:
 
   apps/web-app:
     dependencies:
+      '@house-listings/blob-storage':
+        specifier: workspace:*
+        version: link:../../packages/blob-storage
       '@house-listings/db':
         specifier: workspace:*
         version: link:../../packages/db
