@@ -7,6 +7,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "@house-listings/blob-storage": "workspace:*",
     "@house-listings/db": "workspace:*",
     "@house-listings/services": "workspace:*",
     "next": "15.5.18",

@@ -29,3 +29,7 @@ export interface ListingsResponse {
 export interface ListingResponse {
   listing: Listing;
 }
+
+export interface ListingImagesResponse {
+  imageIds: string[];
+}
