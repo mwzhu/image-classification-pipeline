@@ -1,9 +1,11 @@
 import { notFound } from 'next/navigation';
-import { listingsService } from '@house-listings/services';
+import { listingImagesService, listingsService } from '@house-listings/services';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
+import { ImageGallery, type ListingPhoto } from '@/components/image-gallery';
 import { KeyStats } from '@/components/key-stats/KeyStats';
 import { PropertyDetails } from '@/components/property-details/PropertyDetails';
+import { getListingImageUrl } from '@/lib/listing-images';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,12 +22,19 @@ export default async function ListingDetailPage({ params }: Props) {
   const listing = listingsService.getById(id);
   if (!listing) notFound();
 
+  const photos: ListingPhoto[] = listingImagesService
+    .getOrderedAvailableForListing(listing.mls_id)
+    .map((image) => ({
+      id: image.mls_image_id,
+      src: getListingImageUrl(image.listing_id, image.mls_image_id),
+      sortOrder: image.sort_order,
+      roomType: image.room_type,
+      alt: `${listing.address} listing photo`,
+    }));
+
   return (
     <div className="p-8 max-w-4xl">
-      {/* Image placeholder */}
-      <div className="w-full rounded-xl bg-muted flex items-center justify-center mb-8" style={{ aspectRatio: '2/1' }}>
-        <span className="text-muted-foreground">No photos yet</span>
-      </div>
+      <ImageGallery key={listing.mls_id} photos={photos} className="mb-8" />
 
       {/* Header */}
       <div className="mb-2 flex items-start justify-between gap-4">

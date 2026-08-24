@@ -1,5 +1,6 @@
-import { listingsService } from '@house-listings/services';
+import { listingImagesService, listingsService } from '@house-listings/services';
 import { ListingCard } from '@/components/listing-card/ListingCard';
+import { getListingImageUrl } from '@/lib/listing-images';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,10 +25,21 @@ export default function ListingsPage() {
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {listings.map((listing) => (
-            <ListingCard key={listing.mls_id} listing={listing} />
+            <ListingCard
+              key={listing.mls_id}
+              listing={listing}
+              imageSrc={getFirstImageUrl(listing.mls_id)}
+            />
           ))}
         </div>
       )}
     </div>
   );
+}
+
+function getFirstImageUrl(listingId: string): string | undefined {
+  const image = listingImagesService.getFirstAvailableForListing(listingId);
+  return image
+    ? getListingImageUrl(image.listing_id, image.mls_image_id)
+    : undefined;
 }

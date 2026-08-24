@@ -9,15 +9,23 @@ function formatPrice(price: number): string {
 
 interface Props {
   listing: Listing;
+  imageSrc?: string;
 }
 
-export function ListingCard({ listing }: Props) {
+export function ListingCard({ listing, imageSrc }: Props) {
   return (
     <Link href={`/listings/${listing.mls_id}`}>
       <Card className="cursor-pointer overflow-hidden transition-shadow hover:shadow-md">
-        {/* Image placeholder */}
         <div className="relative aspect-[4/3] w-full bg-muted flex items-center justify-center">
-          <span className="text-sm text-muted-foreground">No photo</span>
+          {imageSrc ? (
+            <img
+              src={imageSrc}
+              alt={`${listing.address} listing photo`}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <span className="text-sm text-muted-foreground">No photo</span>
+          )}
           {listing.status === 'pending' && (
             <Badge
               variant="outline"
