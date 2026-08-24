@@ -1,0 +1,27 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+# Which dependencies may run their install scripts.
+# pnpm 11+ reads allowBuilds; pnpm 10 reads onlyBuiltDependencies. Keep the two in
+# sync, or an install on one version will build different packages than the other.
+allowBuilds:
+  better-sqlite3: true
+  esbuild: true
+  sharp: false
+
+onlyBuiltDependencies:
+  - better-sqlite3
+  - esbuild
+
+overrides:
+  shell-quote: '>=1.8.4'
+  hono: '>=4.12.25'
+  '@hono/node-server': '>=1.19.13'
+  lodash: '>=4.18.0'
+  'picomatch@<2.3.2': '2.3.2'
+  'picomatch@>=4.0.0 <4.0.4': '4.0.4'
+  'brace-expansion@<1.1.13': '1.1.13'
+  'brace-expansion@>=2.0.0 <2.0.3': '2.0.3'
+  'postcss@<8.5.10': '8.5.10'
+  'esbuild@<0.25.0': '0.25.0'

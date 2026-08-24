@@ -1,0 +1,20 @@
+{
+  "name": "house-listings",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.17.0",
+  "scripts": {
+    "bootstrap": "pnpm install && pnpm db:migrate",
+    "predev": "pnpm --filter \"./packages/**\" build",
+    "dev": "concurrently --names \"pkgs,worker,web\" -c \"blue,yellow,green\" \"pnpm --filter './packages/**' --parallel dev\" \"pnpm --filter worker dev\" \"pnpm --filter web-app dev\"",
+    "build": "pnpm -r build",
+    "db:migrate": "pnpm --filter @house-listings/db migrate",
+    "db:generate": "pnpm --filter @house-listings/db generate",
+    "db:reset": "pnpm --filter @house-listings/db reset",
+    "zip": "rm -f onsite_challenge_submission.zip && zip -r onsite_challenge_submission.zip . --exclude '*/node_modules/*' --exclude 'node_modules/*' --exclude '*/.next/*' --exclude '.next/*' --exclude '*/dist/*' --exclude 'dist/*' --exclude '*/data/*' --exclude 'data/*' --exclude '*/.turbo/*' --exclude '.turbo/*' --exclude '*.db' --exclude '*/.env' --exclude '.env' --exclude './onsite_challenge_submission.zip'"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "typescript": "^5.3.0"
+  }
+}

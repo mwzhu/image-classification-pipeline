@@ -1,0 +1,26 @@
+{
+  "name": "@house-listings/db",
+  "version": "1.0.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "dev": "tsc --watch",
+    "build": "tsc",
+    "premigrate": "node -e \"require('fs').mkdirSync(process.env.DATABASE_URL ? require('path').dirname(process.env.DATABASE_URL) : './data', { recursive: true })\"",
+    "migrate": "drizzle-kit push",
+    "generate": "drizzle-kit generate",
+    "reset": "rm -f ./data/house-listings.db && pnpm migrate"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.8.0",
+    "drizzle-orm": "^0.45.2"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.0",
+    "@types/node": "^20.0.0",
+    "drizzle-kit": "^0.31.10",
+    "dotenv": "^16.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.3.0"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+.next/
+dist/
+data/
+.turbo/
+*.db
+.env/
+.DS_Store/

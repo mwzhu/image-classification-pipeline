@@ -1,0 +1,23 @@
+{
+  "name": "worker",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "sleep 3 && ts-node-dev --respawn --transpile-only src/index.ts",
+    "start": "ts-node --transpile-only src/index.ts",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@house-listings/mls-api": "workspace:*",
+    "@house-listings/db": "workspace:*",
+    "@house-listings/logger": "workspace:*",
+    "@house-listings/services": "workspace:*",
+    "@house-listings/blob-storage": "workspace:*",
+    "dotenv": "^16.0.0"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.0",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.3.0",
+    "@types/node": "^20.0.0"
+  }
+}
