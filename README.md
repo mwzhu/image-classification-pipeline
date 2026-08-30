@@ -56,3 +56,5 @@ For the LLM categorization step, a temporary Open router API key has been provis
 ## Submission
 
 Run `pnpm zip` and Airdrop or email the resulting `onsite_challenge_submission.zip` folder to your interviewer
+
+# image-classification-pipeline

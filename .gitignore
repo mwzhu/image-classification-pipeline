@@ -4,5 +4,6 @@ dist/
 data/
 .turbo/
 *.db
-.env/
-.DS_Store/
+.env
+.DS_Store
+*.zip
